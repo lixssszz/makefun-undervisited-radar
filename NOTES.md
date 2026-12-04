@@ -18,3 +18,6 @@ Caveats. Only `thresh` is kept: it was chosen as the best of six families on the
 | base + thresh + rel | 36 | 0.7775 | -0.0334 | 0.613 | 0.613 | 0.765 | 0.553 | 0.723 | 0.567 | 0.716 | 0.931 | 0.849 |
 
 Deltas in the last five rows are against base + thresh. p10, p11, p12 (nothing broke out) score 1.000 in every row. Families: shape = up-run, share of up-days, half-to-half acceleration, new-high flags, exponential vs linear rate; life = window share of lifetime, pre-window rate, current rate against lifetime rate; disp = MAD of logged counts, max day against second max and median, top-day share; plat = share of snapshot visits and in-snapshot ranks on four columns; rel = growth net of platform drift, quality against the snapshot median.
+
+Re-check 2026-12-05, local grade (`node cli/makefun.mjs grade-local --kit . --bot <repo> --driver process --commit b33f6a5`): scores {"passed":1,"score":100,"tests_passed":13,"tests_total":13}, 100 of 100 points over 13 checks, flag wall_budget_over_half.
+Re-check 2026-12-05, LOSO (`python -I -B tools/loso.py <kit> loso --fams base,thresh`, trees=1000 depth=6 lr=0.03 leaf=5 seed=0): nfeat 28, LOSO 0.8109, rmse 0.5881.
